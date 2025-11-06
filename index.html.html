@@ -1,0 +1,181 @@
+
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>InkVision Islas — Portafolio</title>
+<meta name="description" content="Portafolio de diseño e impresión: stickers, menús tríptico, centros de mesa, tarjetas, viniles y más.">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&family=Russo+One&display=swap" rel="stylesheet">
+<style>
+:root { --bg:#0a0a0f; --fg:#e9e9f1; --muted:#a3a3b2; --neon1:#00e7ff; --neon2:#ff1f7d; --neon3:#9dff00; }
+*{box-sizing:border-box} html,body{margin:0;background:var(--bg);color:var(--fg);font-family:'Poppins',system-ui}
+a{color:inherit;text-decoration:none}
+.container{width:min(1100px,92%);margin:0 auto}
+.bg{position:fixed;inset:0;z-index:-2;background:
+  radial-gradient(1200px 800px at 20% 20%, rgba(0,231,255,.18), transparent 60%),
+  radial-gradient(1000px 700px at 80% 40%, rgba(255,31,125,.15), transparent 60%),
+  radial-gradient(900px 900px at 50% 80%, rgba(157,255,0,.12), transparent 60%);}
+.scan{position:fixed;inset:0;z-index:-1;background:linear-gradient(180deg, transparent 0%, rgba(255,255,255,.05) 50%, transparent 100%);
+  background-size:100% 220px;animation:scan 7s linear infinite;mix-blend-mode:screen;opacity:.35}
+@keyframes scan{0%{background-position-y:-220px}100%{background-position-y:220px}}
+.intro{position:fixed;inset:0;display:grid;place-items:center;background:var(--bg);z-index:50;animation:introFade 1s ease 2s forwards}
+.logo{font-family:'Russo One',system-ui;font-size:clamp(36px,8vw,72px);letter-spacing:1px;text-transform:uppercase;
+  color:var(--fg);text-shadow:0 0 10px var(--neon1), 0 0 22px var(--neon1), 0 0 44px var(--neon2);
+  animation:pop 1.2s ease both, glow 2.2s ease-in-out infinite alternate}
+.logo .accent{background:linear-gradient(90deg,var(--neon1),var(--neon2));-webkit-background-clip:text;background-clip:text;color:transparent}
+@keyframes pop{0%{transform:scale(.94) translateY(8px);opacity:.0}60%{transform:scale(1.04) translateY(-4px);opacity:1}100%{transform:scale(1) translateY(0)}}
+@keyframes glow{to{text-shadow:0 0 16px var(--neon2), 0 0 36px var(--neon1)}}
+@keyframes introFade{to{opacity:0;visibility:hidden}}
+.header{position:sticky;top:0;z-index:10;background:rgba(10,10,15,.55);backdrop-filter:blur(10px);border-bottom:1px solid rgba(255,255,255,.08)}
+.header-inner{display:flex;align-items:center;justify-content:space-between;padding:12px 0}
+.brand{display:flex;align-items:center;gap:14px}
+.brandmark{width:42px;height:42px;border-radius:10px;background:linear-gradient(135deg,var(--neon1),var(--neon2));
+  box-shadow:0 0 20px var(--neon1),0 0 36px var(--neon2)}
+.title{font-family:'Russo One';letter-spacing:.5px;font-size:clamp(18px,3.4vw,26px)}
+.controls{display:flex;gap:10px;align-items:center}
+.btn{border:1px solid rgba(255,255,255,.12);padding:.55rem .9rem;border-radius:12px;font-weight:800;letter-spacing:.3px;background:rgba(255,255,255,.04);
+  transition:transform .15s ease, box-shadow .25s ease}
+.btn:hover{transform:translateY(-1px);box-shadow:0 0 18px rgba(0,231,255,.25), 0 0 28px rgba(255,31,125,.2)}
+.hero{padding:36px 0 18px;text-align:center}
+h1{font-size:clamp(26px,6vw,46px);margin:0 0 10px;font-weight:800;line-height:1.1}
+h1 .neon{color:#fff;text-shadow:0 0 12px var(--neon1), 0 0 22px var(--neon2)}
+.lead{color:var(--muted)}
+.section{padding:28px 0}
+.section h2{font-size:clamp(20px,4.8vw,28px);margin:0 0 12px;letter-spacing:.4px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media (max-width:900px){.cards{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:560px){.cards{grid-template-columns:1fr}}
+.card{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:16px;
+  box-shadow:0 0 0 0 rgba(0,231,255,0);transition:box-shadow .3s ease, transform .2s ease}
+.card:hover{transform:translateY(-2px);box-shadow:0 0 26px rgba(0,231,255,.18),0 0 36px rgba(255,31,125,.16)}
+.card h3{margin:6px 0 8px}
+.badge{display:inline-block;background:linear-gradient(90deg,rgba(0,231,255,.25),rgba(255,31,125,.25));border:1px solid rgba(255,255,255,.12);
+  padding:.2rem .6rem;border-radius:999px;font-weight:800;font-size:.85rem}
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media (max-width:900px){.gallery{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:560px){.gallery{grid-template-columns:1fr}}
+.item{position:relative;border-radius:16px;overflow:hidden;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08)}
+.item img{width:100%;height:100%;object-fit:cover;display:block;transform:scale(1.02);transition:transform .6s ease, filter .6s ease}
+.item:hover img{transform:scale(1.06);filter:saturate(115%)}
+.pulse{animation:pulse 2.6s ease-in-out infinite}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.02)}}
+.cta{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:14px}
+.cta .glow{background:linear-gradient(90deg,var(--neon1),var(--neon2));color:#0a0a0f;font-weight:900;border:none;padding:.8rem 1.1rem;border-radius:12px}
+.cta .ghost{border:1px solid rgba(255,255,255,.2);padding:.8rem 1.1rem;border-radius:12px;font-weight:800}
+.footer{margin-top:26px;padding:22px 0;background:linear-gradient(135deg, rgba(0,231,255,.12), rgba(255,31,125,.12));border-top:1px solid rgba(255,255,255,.08)}
+.footer .links{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.footer .chip{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);padding:.6rem .9rem;border-radius:999px}
+.small{font-size:.95rem;color:var(--muted);margin-top:8px;text-align:center}
+</style>
+</head>
+<body>
+<div class="bg"></div><div class="scan"></div>
+<div class="intro" aria-hidden="true"><div class="logo">Ink<span class="accent">Vision</span> Islas</div></div>
+<header class="header">
+  <div class="container header-inner">
+    <div class="brand"><div class="brandmark"></div><div class="title">InkVision Islas</div></div>
+    <div class="controls"><button id="lang" class="btn">EN/ES</button></div>
+  </div>
+</header>
+<main class="container">
+  <section class="hero">
+    <h1><span class="neon" data-i18n="hero.title">Diseño & Impresión profesional</span></h1>
+    <p class="lead" data-i18n="hero.lead">Stickers, menús tríptico, centros de mesa, tarjetas, vinil, playeras y más — hechos a tu medida.</p>
+    <div class="cta">
+      <a class="glow" href="https://wa.me/+18168068247" target="_blank" data-i18n="cta.quote">Cotiza por WhatsApp</a>
+      <a class="ghost" href="https://www.instagram.com/inkvisionislas?igsh=MXhmZnU1cWJ1eWQyYg%3D%3D&utm_source=qr" target="_blank">Instagram</a>
+    </div>
+  </section>
+  <section class="section">
+    <h2 data-i18n="services.title">Servicios</h2>
+    <div class="cards">
+      <div class="card"><span class="badge" data-i18n="services.badge.stickers">Stickers</span><h3 data-i18n="services.h1">Stickers & Etiquetas</h3><p data-i18n="services.p1">Vinil, mate, brillante, resistente al agua. Corte a la forma y full color.</p></div>
+      <div class="card"><span class="badge" data-i18n="services.badge.menus">Menús</span><h3 data-i18n="services.h2">Menús tríptico & flyers</h3><p data-i18n="services.p2">Diseño profesional para restaurantes, paleterías y negocios locales.</p></div>
+      <div class="card"><span class="badge" data-i18n="services.badge.brand">Branding</span><h3 data-i18n="services.h3">Logos & tarjetas</h3><p data-i18n="services.p3">Identidad visual, tarjetas de presentación y papelería corporativa.</p></div>
+    </div>
+  </section>
+  <section class="section">
+    <h2 data-i18n="gallery.title">Galería</h2>
+    <div class="gallery">
+      <div class="item pulse"><img src="https://picsum.photos/seed/ink1/800/600" alt="Trabajo 1"></div>
+      <div class="item pulse"><img src="https://picsum.photos/seed/ink2/800/600" alt="Trabajo 2"></div>
+      <div class="item pulse"><img src="https://picsum.photos/seed/ink3/800/600" alt="Trabajo 3"></div>
+      <div class="item pulse"><img src="https://picsum.photos/seed/ink4/800/600" alt="Trabajo 4"></div>
+      <div class="item pulse"><img src="https://picsum.photos/seed/ink5/800/600" alt="Trabajo 5"></div>
+      <div class="item pulse"><img src="https://picsum.photos/seed/ink6/800/600" alt="Trabajo 6"></div>
+    </div>
+    <div class="cta">
+      <a class="glow" href="https://wa.me/+18168068247" target="_blank" data-i18n="cta.brief">Quiero una cotización</a>
+      <a class="ghost" href="https://www.instagram.com/inkvisionislas?igsh=MXhmZnU1cWJ1eWQyYg%3D%3D&utm_source=qr" target="_blank">Ver más en Instagram</a>
+    </div>
+  </section>
+  <section class="section">
+    <h2 data-i18n="contact.title">Contacto</h2>
+    <div class="cards">
+      <div class="card"><h3>WhatsApp</h3><p>816-806-8247</p><a class="glow" href="https://wa.me/+18168068247" target="_blank" data-i18n="contact.whatsapp">Enviar mensaje</a></div>
+      <div class="card"><h3>Instagram</h3><p>@inkvisionislas</p><a class="ghost" href="https://www.instagram.com/inkvisionislas?igsh=MXhmZnU1cWJ1eWQyYg%3D%3D&utm_source=qr" target="_blank">Abrir Instagram</a></div>
+      <div class="card"><h3 data-i18n="contact.custom">Diseños personalizados</h3><p data-i18n="contact.desc">Cuéntame tu idea y la convertimos en un diseño listo para imprimir o subir.</p><a class="glow" href="https://wa.me/+18168068247?text=Hola%20vengo%20de%20tu%20web%20InkVision%20Islas" target="_blank" data-i18n="contact.cta">Quiero empezar</a></div>
+    </div>
+  </section>
+</main>
+<footer class="footer">
+  <div class="container">
+    <div class="links"><span class="chip">📞 816-806-8247</span><a class="chip" href="https://www.instagram.com/inkvisionislas?igsh=MXhmZnU1cWJ1eWQyYg%3D%3D&utm_source=qr" target="_blank">📸 Instagram</a></div>
+    <div class="small">© 2025 InkVision Islas — Portafolio</div>
+  </div>
+</footer>
+<script>
+const i18n = {
+  es: {
+    "hero.title":"Diseño & Impresión profesional",
+    "hero.lead":"Stickers, menús tríptico, centros de mesa, tarjetas, vinil, playeras y más — hechos a tu medida.",
+    "cta.quote":"Cotiza por WhatsApp",
+    "services.title":"Servicios",
+    "services.badge.stickers":"Stickers",
+    "services.badge.menus":"Menús",
+    "services.badge.brand":"Branding",
+    "services.h1":"Stickers & Etiquetas",
+    "services.p1":"Vinil, mate, brillante, resistente al agua. Corte a la forma y full color.",
+    "services.h2":"Menús tríptico & flyers",
+    "services.p2":"Diseño profesional para restaurantes, paleterías y negocios locales.",
+    "services.h3":"Logos & tarjetas",
+    "services.p3":"Identidad visual, tarjetas de presentación y papelería corporativa.",
+    "gallery.title":"Galería",
+    "cta.brief":"Quiero una cotización",
+    "contact.title":"Contacto",
+    "contact.whatsapp":"Enviar mensaje",
+    "contact.custom":"Diseños personalizados",
+    "contact.desc":"Cuéntame tu idea y la convertimos en un diseño listo para imprimir o subir.",
+    "contact.cta":"Quiero empezar"
+  },
+  en: {
+    "hero.title":"Professional Design & Print",
+    "hero.lead":"Stickers, trifold menus, centerpieces, business cards, vinyl, shirts and more — made to fit your brand.",
+    "cta.quote":"Get a WhatsApp quote",
+    "services.title":"Services",
+    "services.badge.stickers":"Stickers",
+    "services.badge.menus":"Menus",
+    "services.badge.brand":"Branding",
+    "services.h1":"Stickers & Labels",
+    "services.p1":"Vinyl, matte, glossy, water‑resistant. Die‑cut and full color.",
+    "services.h2":"Trifold menus & flyers",
+    "services.p2":"Pro design for restaurants, paleterías and local businesses.",
+    "services.h3":"Logos & business cards",
+    "services.p3":"Visual identity, business cards and stationery.",
+    "gallery.title":"Gallery",
+    "cta.brief":"Request a quote",
+    "contact.title":"Contact",
+    "contact.whatsapp":"Send message",
+    "contact.custom":"Custom designs",
+    "contact.desc":"Tell me your idea and we turn it into a ready‑to‑print or upload design.",
+    "contact.cta":"Start now"
+  }
+};
+let current='es';
+function setLang(lang){current=lang;document.documentElement.lang=lang;document.querySelectorAll('[data-i18n]').forEach(el=>{const k=el.getAttribute('data-i18n');const t=i18n[lang][k];if(t)el.textContent=t;});}
+document.getElementById('lang').addEventListener('click',()=>setLang(current==='es'?'en':'es'));
+setLang('es');
+</script>
+</body>
+</html>
